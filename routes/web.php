@@ -38,9 +38,7 @@ Route::get('/dimop-plusz-1-2-6-b-palyazati-lehetosegek-vallalkozasoknak', functi
     return view('dimopplusz');
 })->name('dimopplusz');
 
-Route::get('/dimop-jelentkezes-gyorsitasa', function () {
-    return view('dimop-jelentkezes-gyorsitasa');
-})->name('dimop-jelentkezes-gyorsitasa');
+require __DIR__.'/dimop-catalog.php';
 
 Route::get('/dimop-plusz-1-2-6-b-palyazat-gyakran-ismert-kerdesek', function () {
     return view('dimoppluszgyik');
@@ -162,7 +160,3 @@ Route::post('/webhook/order-created', function (Request $request) {
 
 
 Route::post('/products/import', [UnasProductController::class, 'storeFromXml']);
-
-
-
-
